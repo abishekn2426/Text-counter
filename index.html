@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Counter</title>
+</head>
+
+<body>
+    <div class="main-holder">
+        <p>Type your Message</p>
+        <textarea name="" id="txtarea" placeholder="Type your message"></textarea>
+        <div class="counter" id="charList">0/200 characters</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="barList"></div>
+        </div>
+        <div class="warning" id="alert">You have exceeded the 200 character limit!</div>
+    </div>
+    <script>
+        const textarea = document.getElementById('txtarea');
+        const counter = document.getElementById('charList');
+        const warning = document.getElementById('alert');
+        const progressFill = document.getElementById('barList');
+        const maxChars = 200;
+
+        textarea.addEventListener('input', () => {
+            let currentLength = textarea.value.length;
+
+            if (currentLength >= maxChars) {
+                textarea.value = textarea.value.substring(0, maxChars);
+                currentLength = maxChars;
+                warning.style.display = 'block';
+            } else {
+                warning.style.display = 'none';
+            }
+
+            counter.textContent = `${currentLength}/${maxChars} characters`;
+
+            // Update progress bar width
+            const percentage = (currentLength / maxChars) * 100;
+            progressFill.style.width = percentage + '%';
+
+            // Change progress bar color dynamically
+            if (percentage < 50) {
+                progressFill.style.backgroundColor = '#4caf50'; // Green
+            } else if (percentage < 80) {
+                progressFill.style.backgroundColor = '#ffeb3b'; // Yellow
+            } else {
+                progressFill.style.backgroundColor = '#ff4d4d'; // Red
+            }
+        });
+    </script>
+</body>
+<style>
+    body {
+        background-image: url(bg.webp);
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: cover;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .main-holder {
+        border: solid black 1px;
+        text-align: center;
+        border-radius: 30px;
+        border-style: none;
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+        width: 400px;
+        height: 400px;
+    }
+
+    textarea {
+        width: 300px;
+        height: 270px;
+        border-radius: 10px;
+        outline: none;
+        resize: none;
+        border-style: none;
+
+    }
+
+    .warning {
+        font-weight: bold;
+        margin-top: 50px;
+        display: none;
+    }
+
+    .progress-bar {
+        width: 80%;
+        height: 8px;
+        background-color: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-top: 10px;
+        margin-left: 40px;
+    }
+
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 4px;
+        transition: width 0.2s ease, background-color 0.2s ease; 
+    }
+</style>
+
+</html>
